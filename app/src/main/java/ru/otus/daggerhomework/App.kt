@@ -8,3 +8,5 @@ class App : Application() {
         DaggerApplicationComponent.factory().build(this)
     }
 }
+
+val Application.component: ApplicationComponent get() = (this as App).component
