@@ -4,10 +4,9 @@ import android.content.Context
 import dagger.BindsInstance
 import dagger.Subcomponent
 import ru.otus.daggerhomework.modules.ColorGeneratorModule
-import ru.otus.daggerhomework.modules.CommonObserverModule
 
 @Subcomponent(
-    modules = [CommonObserverModule::class, ColorGeneratorModule::class]
+    modules = [ColorGeneratorModule::class]
 )
 interface ProducerFragmentComponent {
 

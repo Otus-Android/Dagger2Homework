@@ -3,10 +3,14 @@ package ru.otus.daggerhomework
 import android.app.Activity
 import dagger.BindsInstance
 import dagger.Component
+import ru.otus.daggerhomework.modules.CommonObserverModule
 import javax.inject.Scope
 
 @ActivityScope
-@Component(dependencies = [ApplicationComponent::class])
+@Component(
+    dependencies = [ApplicationComponent::class],
+    modules = [CommonObserverModule::class]
+)
 interface MainActivityComponent {
 
     @Component.Factory
