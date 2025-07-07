@@ -3,10 +3,9 @@ package ru.otus.daggerhomework
 import android.content.Context
 import dagger.BindsInstance
 import dagger.Subcomponent
-import ru.otus.daggerhomework.modules.CommonObserverModule
 
 @Subcomponent(
-    modules = [CommonObserverModule::class]
+    modules = []
 )
 interface ReceiverFragmentComponent {
 
