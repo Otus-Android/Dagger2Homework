@@ -15,7 +15,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     val receiverFragmentComponent: ReceiverFragmentComponent by lazy {
-        mainActivityComponent.receiverComponent().context(this).build()
+        mainActivityComponent.receiverComponent().context(application).build()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

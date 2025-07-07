@@ -1,6 +1,6 @@
 package ru.otus.daggerhomework
 
-import android.content.Context
+import android.app.Application
 import dagger.BindsInstance
 import dagger.Subcomponent
 
@@ -11,7 +11,7 @@ interface ReceiverFragmentComponent {
 
     @Subcomponent.Builder
     interface Builder {
-        fun context(@BindsInstance context: Context): Builder
+        fun context(@BindsInstance app: Application): Builder
         fun build(): ReceiverFragmentComponent
     }
 
