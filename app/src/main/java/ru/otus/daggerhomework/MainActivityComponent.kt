@@ -1,7 +1,6 @@
 package ru.otus.daggerhomework
 
 import android.content.Context
-import androidx.lifecycle.ViewModel
 import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Qualifier
@@ -13,7 +12,17 @@ import javax.inject.Scope
 @ActivityScope
 interface MainActivityComponent {
 
-    fun getMap(): Map<Class<*>, ViewModel>
+    fun getColorGenerator(): ColorGenerator
+
+    fun getEventReader(): EventsReader
+
+    fun getEventWriter(): EventsWriter
+
+    @ApplicationContext
+    fun provideContext(): Context
+
+    @ActivityContext
+    fun provideActivityContext(): Context
 
     @Component.Factory
     interface Factory{
@@ -28,5 +37,4 @@ interface MainActivityComponent {
 annotation class ActivityContext
 
 @Scope
-@Retention(AnnotationRetention.RUNTIME)
 annotation class ActivityScope

@@ -3,8 +3,8 @@ package ru.otus.daggerhomework
 import android.app.Application
 import android.content.Context
 import android.widget.Toast
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -12,8 +12,10 @@ import javax.inject.Inject
 class ViewModelReceiver @Inject constructor(
     @ApplicationContext private val context: Context,
     val eventsReader: EventsReader
-):ViewModel() {
-    init {
+){
+    private val viewModelScope = CoroutineScope(Dispatchers.Main)
+
+    fun initViewModel(){
         viewModelScope.launch {
             eventsReader.eventsFlow.collect {
                 observeColors()

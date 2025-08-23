@@ -6,16 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import javax.inject.Inject
 
 class FragmentProducer : Fragment() {
     @Inject
-    lateinit var viewModelFactory: ViewModelFactory
+    lateinit var viewModel: ViewModelProducer
 
-    private val viewModel: ViewModelProducer by lazy {
-        ViewModelProvider(this, viewModelFactory)[ViewModelProducer::class.java]
-    }
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

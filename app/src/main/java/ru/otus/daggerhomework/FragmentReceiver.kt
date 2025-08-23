@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.annotation.ColorInt
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.collect
@@ -15,11 +14,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class FragmentReceiver : Fragment() {
+
     @Inject
-    lateinit var viewModelFactory: ViewModelFactory
-    private val viewModel: ViewModelReceiver by lazy {
-        ViewModelProvider(this, viewModelFactory)[ViewModelReceiver::class.java]
-    }
+    lateinit var viewModel: ViewModelReceiver
     private lateinit var frame: View
 
     override fun onCreateView(
@@ -35,6 +32,7 @@ class FragmentReceiver : Fragment() {
         FragmentReceiverComponent.getFragmentReceiverComponent(
             (requireActivity() as MainActivity).mainActivityComponent).inject(this)
         frame = view.findViewById(R.id.frame)
+        viewModel.initViewModel()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED){
                 viewModel.eventsReader.eventsFlow.collect {
