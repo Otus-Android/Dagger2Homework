@@ -2,8 +2,18 @@ package ru.otus.daggerhomework
 
 import android.graphics.Color
 import androidx.annotation.ColorInt
-import androidx.annotation.ColorRes
-import java.util.*
+import dagger.Binds
+import dagger.Module
+import java.util.Random
+import javax.inject.Inject
+
+@Module
+interface ColorGenModule {
+
+    @Binds
+    fun colorGenerator(impl: ColorGeneratorImpl) : ColorGenerator
+
+}
 
 interface ColorGenerator {
 
@@ -11,7 +21,7 @@ interface ColorGenerator {
     fun generateColor(): Int
 }
 
-class ColorGeneratorImpl : ColorGenerator {
+class ColorGeneratorImpl @Inject constructor(): ColorGenerator {
 
     override fun generateColor(): Int {
         val rnd = Random()

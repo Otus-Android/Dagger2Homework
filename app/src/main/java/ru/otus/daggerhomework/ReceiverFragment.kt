@@ -6,22 +6,41 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.ColorInt
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Scope
 
+
+@Scope
+@Retention(AnnotationRetention.RUNTIME)
+annotation class ReceiverFragmentScope()
 class ReceiverFragment : Fragment() {
 
+    @Inject
+    lateinit var model: ReceiverViewModel
     private lateinit var frame: View
+
+    lateinit var component: ReceiverFragmentComponent
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_receiver, container, true)
+        component = (requireActivity() as MainActivity).Component.receiverComponent().create()
+        component.inject(this)
+        return inflater.inflate(R.layout.fragment_receiver, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         frame = view.findViewById(R.id.frame)
+        lifecycleScope.launch {
+            model.observeColors().collect {
+                populateColor(it)
+            }
+        }
     }
 
     fun populateColor(@ColorInt color: Int) {
