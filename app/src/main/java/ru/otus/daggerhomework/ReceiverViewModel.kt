@@ -3,13 +3,17 @@ package ru.otus.daggerhomework
 import android.app.Application
 import android.content.Context
 import android.widget.Toast
+import kotlinx.coroutines.flow.StateFlow
+import javax.inject.Inject
 
-class ReceiverViewModel(
+class ReceiverViewModel @Inject constructor(
+    private val state: ColorState,
     private val context: Context
 ) {
 
-    fun observeColors() {
+    fun observeColors(): StateFlow<Int> {
         if (context !is Application) throw RuntimeException("Application context is required")
         Toast.makeText(context, "Color received", Toast.LENGTH_LONG).show()
+        return state.color
     }
 }
